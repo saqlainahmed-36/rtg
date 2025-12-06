@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Text Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Alata', sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 200, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .container {
+            background: rgba(10, 14, 39, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 0 40px rgba(0, 255, 65, 0.3),
+                inset 0 0 60px rgba(0, 255, 65, 0.05);
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid rgba(0, 255, 65, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #00ff41;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-shadow: 
+                0 0 10px rgba(0, 255, 65, 0.8),
+                0 0 20px rgba(0, 255, 65, 0.5),
+                0 0 30px rgba(0, 255, 65, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ff41;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+            letter-spacing: 1px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 20, 40, 0.6);
+            border: 2px solid rgba(0, 255, 65, 0.4);
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Alata', sans-serif;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s;
+            color: #00ff41;
+        }
+
+        textarea::placeholder {
+            color: rgba(0, 255, 65, 0.4);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00ff41;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 65, 0.4),
+                inset 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 255, 65, 0.1);
+            color: #00ff41;
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Alata', sans-serif;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 65, 0.2);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 65, 0.6),
+                inset 0 0 20px rgba(0, 255, 65, 0.1);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            background: rgba(0, 20, 40, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            min-height: 120px;
+            word-wrap: break-word;
+            border: 2px solid rgba(0, 255, 65, 0.4);
+            box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        .output-label {
+            color: #00ff41;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .output-text {
+            color: #00ffc8;
+            font-size: 16px;
+            line-height: 1.6;
+            text-shadow: 0 0 3px rgba(0, 255, 200, 0.3);
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 255, 65, 0.15);
+            width: auto;
+            font-size: 14px;
+            border-color: #00ff41;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 255, 65, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Reverse Text Generator</h1>
+        
+        <div class="input-group">
+            <label for="inputText">Enter your text:</label>
+            <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+        </div>
+
+        <button onclick="reverseText()">Reverse Text</button>
+
+        <div class="output" id="outputSection" style="display: none;">
+            <div class="output-label">Reversed Text:</div>
+            <div class="output-text" id="outputText"></div>
+            <button class="copy-btn" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+        </div>
+    </div>
+
+    <script>
+        function reverseText() {
+            const input = document.getElementById('inputText').value;
+            
+            if (input.trim() === '') {
+                alert('Please enter some text first!');
+                return;
+            }
+
+            const reversed = input.split('').reverse().join('');
+            
+            document.getElementById('outputText').textContent = reversed;
+            document.getElementById('outputSection').style.display = 'block';
+        }
+
+        function copyToClipboard() {
+            const outputText = document.getElementById('outputText').textContent;
+            
+            navigator.clipboard.writeText(outputText).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy text');
+            });
+        }
+
+        document.getElementById('inputText').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                reverseText();
+            }
+        });
+    </script>
+</body>
+  </html>
